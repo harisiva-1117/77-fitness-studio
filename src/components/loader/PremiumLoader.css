@@ -1,0 +1,110 @@
+.loader-root {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-loader);
+  overflow: hidden;
+}
+
+/* Two panels meet exactly at 50vh — together they read as one solid
+   screen until the exit timeline drives them apart (see loaderAnimations.js). */
+.loader-panel {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 50%;
+  background: var(--color-bg);
+}
+
+.loader-panel--top {
+  top: 0;
+}
+
+.loader-panel--bottom {
+  bottom: 0;
+}
+
+.loader-content {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(1.25rem, 3vw, 2rem);
+  pointer-events: none;
+}
+
+.loader-content::before {
+  content: '';
+  position: absolute;
+  width: min(60vw, 640px);
+  height: min(60vw, 640px);
+  background: radial-gradient(circle, var(--color-primary-glow) 0%, transparent 70%);
+  opacity: 0.35;
+  filter: blur(40px);
+  z-index: -1;
+}
+
+.loader-numeral {
+  display: flex;
+  align-items: baseline;
+  line-height: 1;
+  color: var(--color-text);
+}
+
+.loader-numeral .numeral {
+  font-size: clamp(4.5rem, 14vw, 9rem);
+  min-width: 2.2ch;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.loader-percent {
+  font-family: var(--font-heading);
+  font-weight: 500;
+  font-size: clamp(1.25rem, 2.6vw, 2.25rem);
+  margin-left: 0.35rem;
+  color: var(--color-text-secondary);
+}
+
+.loader-bar-track {
+  width: min(320px, 55vw);
+  height: 2px;
+  background: var(--color-border);
+  position: relative;
+  overflow: hidden;
+  transform-origin: center;
+}
+
+.loader-bar-fill {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, var(--color-primary), var(--color-primary-hover));
+  transform-origin: left center;
+  transition: transform 0.15s linear;
+  will-change: transform;
+}
+
+.loader-sublabel {
+  font-family: var(--font-heading);
+  font-weight: 500;
+  font-size: 0.7rem;
+  letter-spacing: var(--tracking-wider);
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loader-bar-fill {
+    transition: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .loader-sublabel {
+    font-size: 0.65rem;
+    text-align: center;
+    padding: 0 2rem;
+  }
+}

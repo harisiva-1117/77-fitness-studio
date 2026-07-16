@@ -1,0 +1,55 @@
+/**
+ * Design tokens — single source of truth for color, type, spacing, and motion.
+ * Every component reads from these variables. Never hardcode a hex value
+ * or a font-family in a component stylesheet.
+ */
+:root {
+  /* ---------- Color: surfaces ---------- */
+  --color-bg: #050505;
+  --color-bg-secondary: #0b0b0b;
+  --color-card: #181818;
+
+  /* ---------- Color: brand ---------- */
+  --color-primary: #d61f26;
+  --color-primary-hover: #ff3c45;
+
+  /* ---------- Color: text ---------- */
+  --color-text: #ffffff;
+  --color-text-secondary: #a8a8a8;
+
+  /* ---------- Color: lines & glass ---------- */
+  --color-border: rgba(255, 255, 255, 0.08);
+  --color-glass: rgba(255, 255, 255, 0.06);
+
+  /* Derived states (kept centralized so nothing improvises a new opacity) */
+  --color-primary-glow: rgba(214, 31, 38, 0.45);
+  --color-overlay-scrim: rgba(5, 5, 5, 0.72);
+
+  /* ---------- Typography ---------- */
+  --font-display: 'Bebas Neue', 'Arial Narrow', sans-serif; /* numerals, oversized statement type */
+  --font-heading: 'Space Grotesk', 'Segoe UI', sans-serif; /* section titles, nav, labels */
+  --font-body: 'Inter', 'Segoe UI', sans-serif; /* paragraphs, UI copy */
+
+  --tracking-tight: -0.02em;
+  --tracking-wide: 0.08em;
+  --tracking-wider: 0.2em;
+
+  /* ---------- Layout ---------- */
+  --page-margin: clamp(1.5rem, 5vw, 6rem);
+  --section-gap: clamp(5rem, 12vw, 10rem);
+  --radius-sm: 4px;
+  --radius-md: 10px;
+  --max-width: 1600px;
+
+  /* ---------- Motion ---------- */
+  --ease-premium: cubic-bezier(0.16, 1, 0.3, 1); /* signature "expo-out" easing used site-wide */
+  --duration-fast: 0.3s;
+  --duration-base: 0.6s;
+  --duration-slow: 1.1s;
+
+  /* ---------- Z-index scale (centralized to avoid stacking-context bugs) ---------- */
+  --z-loader: 1000;
+  --z-nav: 500;
+  --z-cursor: 900;
+  --z-modal: 800;
+}

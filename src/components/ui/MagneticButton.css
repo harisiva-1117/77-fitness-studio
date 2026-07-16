@@ -1,0 +1,38 @@
+.magnetic-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.9rem 1.75rem;
+  border-radius: 999px;
+  background: var(--color-primary);
+  color: var(--color-text);
+  font-family: var(--font-heading);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: background var(--duration-fast) var(--ease-premium),
+    border-color var(--duration-fast) var(--ease-premium);
+  will-change: transform;
+}
+
+.magnetic-btn:hover {
+  background: var(--color-primary-hover);
+}
+
+.magnetic-btn--ghost {
+  background: transparent;
+  border: 1px solid var(--color-border);
+}
+
+.magnetic-btn--ghost:hover {
+  background: var(--color-glass);
+  border-color: var(--color-primary);
+}
+
+.magnetic-btn__label {
+  pointer-events: none;
+}

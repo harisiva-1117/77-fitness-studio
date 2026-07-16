@@ -1,0 +1,123 @@
+.gallery {
+  padding: var(--section-gap) 0;
+  background: var(--color-bg-secondary);
+}
+
+.gallery__inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 var(--page-margin);
+}
+
+/* ---------- Header ---------- */
+
+.gallery__header {
+  max-width: 640px;
+  margin-bottom: clamp(3rem, 6vw, 5rem);
+}
+
+.gallery__headline {
+  margin-top: 1.25rem;
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  font-size: clamp(2.25rem, 4.5vw, 3.75rem);
+  line-height: 0.98;
+  color: var(--color-text);
+}
+
+.gallery__headline-mask {
+  display: block;
+  overflow: hidden;
+}
+
+.gallery__headline-line {
+  display: block;
+  will-change: transform;
+}
+
+.gallery__intro {
+  margin-top: 1.25rem;
+  max-width: 46ch;
+  font-size: clamp(1rem, 1.1vw, 1.05rem);
+  line-height: 1.7;
+  color: var(--color-text-secondary);
+}
+
+/* ---------- Mosaic grid ---------- */
+
+.gallery__grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-auto-rows: minmax(140px, 1fr);
+  gap: 1.25rem;
+}
+
+.gallery__tile {
+  position: relative;
+  grid-column: span 1;
+  grid-row: span 1;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  background: var(--color-card);
+  transition: transform var(--duration-base) var(--ease-premium);
+}
+
+.gallery__tile--large {
+  grid-column: span 2;
+  grid-row: span 2;
+}
+
+.gallery__tile--wide {
+  grid-column: span 2;
+  grid-row: span 1;
+}
+
+.gallery__tile:hover {
+  transform: translateY(-6px);
+}
+
+.gallery__tile-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--duration-slow) var(--ease-premium);
+}
+
+.gallery__tile:hover .gallery__tile-image {
+  transform: scale(1.06);
+}
+
+.gallery__tile-image--treated {
+  filter: grayscale(55%) contrast(1.15) brightness(0.92);
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 860px) {
+  .gallery__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .gallery__tile--large,
+  .gallery__tile--wide {
+    grid-column: span 2;
+  }
+
+  .gallery__tile--large {
+    grid-row: span 2;
+  }
+}
+
+@media (max-width: 520px) {
+  .gallery__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .gallery__tile,
+  .gallery__tile--large,
+  .gallery__tile--wide {
+    grid-column: span 1;
+    grid-row: span 1;
+    aspect-ratio: 4 / 3;
+  }
+}

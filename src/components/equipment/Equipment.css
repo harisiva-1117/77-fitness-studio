@@ -1,0 +1,144 @@
+.equipment {
+  background: var(--color-bg);
+}
+
+/* ---------- Banner ---------- */
+
+.equipment__banner {
+  position: relative;
+  min-height: clamp(560px, 80vh, 820px);
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+.equipment__banner-image {
+  position: absolute;
+  top: -15%;
+  left: 0;
+  width: 100%;
+  height: 130%;
+  object-fit: cover;
+  will-change: transform;
+}
+
+.equipment__banner-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    100deg,
+    rgba(5, 5, 5, 0.92) 15%,
+    rgba(5, 5, 5, 0.55) 55%,
+    rgba(5, 5, 5, 0.25) 100%
+  );
+}
+
+.equipment__banner-content {
+  position: relative;
+  z-index: 2;
+  max-width: var(--max-width);
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 var(--page-margin);
+}
+
+.equipment__headline {
+  margin-top: 1.25rem;
+  max-width: 14ch;
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  font-size: clamp(2.5rem, 6vw, 5rem);
+  line-height: 0.98;
+  color: var(--color-text);
+}
+
+.equipment__headline-mask {
+  display: block;
+  overflow: hidden;
+}
+
+.equipment__headline-line {
+  display: block;
+  will-change: transform;
+}
+
+.equipment__intro {
+  margin-top: 1.5rem;
+  max-width: 40ch;
+  font-size: clamp(1rem, 1.2vw, 1.1rem);
+  line-height: 1.7;
+  color: var(--color-text-secondary);
+}
+
+/* ---------- Spec grid ---------- */
+
+.equipment__specs {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: clamp(3.5rem, 7vw, 6rem) var(--page-margin);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1px;
+  background: var(--color-border);
+  border: 1px solid var(--color-border);
+}
+
+.equipment__spec {
+  background: var(--color-bg);
+  padding: clamp(1.75rem, 3vw, 2.25rem);
+  transition: background-color var(--duration-base) ease,
+    transform var(--duration-base) var(--ease-premium);
+}
+
+.equipment__spec:hover {
+  background: var(--color-bg-secondary);
+  transform: translateY(-4px);
+}
+
+.equipment__spec-icon {
+  width: 1.75rem;
+  height: 1.75rem;
+  color: var(--color-primary);
+}
+
+.equipment__spec-label {
+  margin-top: 1.25rem;
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 1.05rem;
+  color: var(--color-text);
+}
+
+.equipment__spec-copy {
+  margin-top: 0.5rem;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--color-text-secondary);
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 900px) {
+  .equipment__specs {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .equipment__banner-scrim {
+    background: linear-gradient(
+      180deg,
+      rgba(5, 5, 5, 0.35) 0%,
+      rgba(5, 5, 5, 0.55) 45%,
+      rgba(5, 5, 5, 0.92) 100%
+    );
+  }
+}
+
+@media (max-width: 560px) {
+  .equipment__specs {
+    grid-template-columns: 1fr;
+  }
+
+  .equipment__headline {
+    max-width: none;
+  }
+}

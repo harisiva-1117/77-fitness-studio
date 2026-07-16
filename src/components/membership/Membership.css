@@ -1,0 +1,181 @@
+.membership {
+  padding: var(--section-gap) 0;
+  background: var(--color-bg);
+}
+
+.membership__inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 var(--page-margin);
+}
+
+/* ---------- Header ---------- */
+
+.membership__header {
+  max-width: 640px;
+  margin: 0 auto clamp(3rem, 6vw, 5rem);
+  text-align: center;
+}
+
+.membership__headline {
+  margin-top: 1.25rem;
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  font-size: clamp(2.25rem, 4.5vw, 3.75rem);
+  line-height: 0.98;
+  color: var(--color-text);
+}
+
+.membership__headline-mask {
+  display: block;
+  overflow: hidden;
+}
+
+.membership__headline-line {
+  display: block;
+  will-change: transform;
+}
+
+.membership__intro {
+  margin-top: 1.25rem;
+  font-size: clamp(1rem, 1.1vw, 1.05rem);
+  line-height: 1.7;
+  color: var(--color-text-secondary);
+}
+
+/* ---------- Pricing grid ---------- */
+
+.membership__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.membership__card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: clamp(2rem, 3vw, 2.5rem);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-card);
+}
+
+.membership__card--featured {
+  border-color: var(--color-primary);
+  background: var(--color-bg-secondary);
+  transform: scale(1.04);
+  z-index: 1;
+}
+
+.membership__card-tag {
+  position: absolute;
+  top: -0.85rem;
+  left: clamp(2rem, 3vw, 2.5rem);
+  padding: 0.3rem 0.8rem;
+  border-radius: 999px;
+  background: var(--color-primary);
+  font-family: var(--font-heading);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--color-text);
+}
+
+.membership__card-name {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 1.15rem;
+  color: var(--color-text);
+}
+
+.membership__card-price {
+  display: flex;
+  align-items: baseline;
+  gap: 0.15rem;
+  margin-top: 1.25rem;
+  color: var(--color-text);
+}
+
+.membership__card-currency {
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  color: var(--color-text-secondary);
+}
+
+.membership__card-amount {
+  font-size: clamp(2.5rem, 4vw, 3.25rem);
+}
+
+.membership__card-period {
+  font-family: var(--font-heading);
+  font-size: 0.95rem;
+  color: var(--color-text-secondary);
+}
+
+.membership__card-desc {
+  margin-top: 0.85rem;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: var(--color-text-secondary);
+}
+
+.membership__card-features {
+  margin-top: 1.75rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--color-border);
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  flex-grow: 1;
+}
+
+.membership__card-features li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--color-text-secondary);
+}
+
+.membership__card-features svg {
+  flex-shrink: 0;
+  width: 1.1rem;
+  height: 1.1rem;
+  margin-top: 0.15rem;
+  color: var(--color-primary);
+}
+
+.membership__card-cta {
+  margin-top: 2rem;
+  width: 100%;
+  justify-content: center;
+}
+
+/* ---------- Disclaimer ---------- */
+
+.membership__disclaimer {
+  margin-top: clamp(2.5rem, 4vw, 3.5rem);
+  text-align: center;
+  font-size: 0.75rem;
+  color: var(--color-text-secondary);
+  opacity: 0.7;
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 960px) {
+  .membership__grid {
+    grid-template-columns: 1fr;
+    max-width: 420px;
+    margin: 0 auto;
+  }
+
+  .membership__card--featured {
+    transform: none;
+    order: -1;
+  }
+}

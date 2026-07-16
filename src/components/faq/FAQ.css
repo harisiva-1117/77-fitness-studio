@@ -1,0 +1,131 @@
+.faq {
+  padding: var(--section-gap) 0;
+  background: var(--color-bg-secondary);
+}
+
+.faq__inner {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 0 var(--page-margin);
+}
+
+/* ---------- Header ---------- */
+
+.faq__header {
+  max-width: 640px;
+  margin: 0 auto clamp(3rem, 6vw, 5rem);
+  text-align: center;
+}
+
+.faq__headline {
+  margin-top: 1.25rem;
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  font-size: clamp(2.25rem, 4.5vw, 3.75rem);
+  line-height: 0.98;
+  color: var(--color-text);
+}
+
+.faq__headline-mask {
+  display: block;
+  overflow: hidden;
+}
+
+.faq__headline-line {
+  display: block;
+  will-change: transform;
+}
+
+.faq__intro {
+  margin-top: 1.25rem;
+  font-size: clamp(1rem, 1.1vw, 1.05rem);
+  line-height: 1.7;
+  color: var(--color-text-secondary);
+}
+
+/* ---------- Accordion list ---------- */
+
+.faq__list {
+  display: flex;
+  flex-direction: column;
+}
+
+.faq__item {
+  border-bottom: 1px solid var(--color-border);
+}
+
+.faq__item:first-child {
+  border-top: 1px solid var(--color-border);
+}
+
+.faq__item-heading {
+  font: inherit;
+  margin: 0;
+}
+
+.faq__question {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.5rem 0.25rem;
+  text-align: left;
+  font-family: var(--font-heading);
+  font-size: clamp(1rem, 1.3vw, 1.1rem);
+  font-weight: 500;
+  color: var(--color-text);
+  transition: color var(--duration-fast) ease;
+}
+
+.faq__question:hover {
+  color: var(--color-primary);
+}
+
+.faq__chevron {
+  flex-shrink: 0;
+  width: 1.25rem;
+  height: 1.25rem;
+  color: var(--color-text-secondary);
+  transition: transform var(--duration-base) var(--ease-premium);
+}
+
+.faq__item--open .faq__chevron {
+  transform: rotate(180deg);
+  color: var(--color-primary);
+}
+
+/* The accordion open/close: a CSS grid row animating from 0fr to 1fr.
+   No scrollHeight measurement in JS required — the grid track itself
+   handles the "auto height" transition. */
+.faq__answer-wrap {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows var(--duration-base) var(--ease-premium);
+}
+
+.faq__item--open .faq__answer-wrap {
+  grid-template-rows: 1fr;
+}
+
+.faq__answer-inner {
+  overflow: hidden;
+  min-height: 0;
+}
+
+.faq__answer {
+  padding: 0 0.25rem 1.5rem;
+  max-width: 62ch;
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: var(--color-text-secondary);
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 480px) {
+  .faq__question {
+    font-size: 0.95rem;
+    padding: 1.25rem 0.1rem;
+  }
+}
