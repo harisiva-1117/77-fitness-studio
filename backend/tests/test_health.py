@@ -4,4 +4,4 @@
     body = res.json()
     assert body['success'] is True
     assert body['data']['status'] == 'healthy'
-    assert body['data']['service'] == 'harisiva77-gym-api'
+    assert body['data']['service'] == 'harisiva-gym-api'

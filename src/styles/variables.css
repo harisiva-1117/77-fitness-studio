@@ -1,5 +1,5 @@
-/**
- * Design tokens — single source of truth for color, type, spacing, and motion.
+﻿/**
+ * Design tokens â€” single source of truth for color, type, spacing, and motion.
  * Every component reads from these variables. Never hardcode a hex value
  * or a font-family in a component stylesheet.
  */
@@ -35,8 +35,8 @@
   --tracking-wider: 0.2em;
 
   /* ---------- Layout ---------- */
-  --page-margin: clamp(1.5rem, 5vw, 6rem);
-  --section-gap: clamp(5rem, 12vw, 10rem);
+  --page-margin: clamp(1.1rem, 4.8vw, 6rem);
+  --section-gap: clamp(4.25rem, 10vw, 10rem);
   --radius-sm: 4px;
   --radius-md: 10px;
   --max-width: 1600px;
@@ -53,3 +53,4 @@
   --z-cursor: 900;
   --z-modal: 800;
 }
+

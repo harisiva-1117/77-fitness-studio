@@ -1,4 +1,4 @@
-﻿-- HARISIVA77 GYM initial schema
+﻿-- HARISIVA GYM initial schema
 -- Provisional/demo-safe schema for Supabase PostgreSQL.
 
 create extension if not exists pgcrypto;

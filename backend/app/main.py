@@ -19,14 +19,14 @@ from app.routes import (
 )
 
 logging.basicConfig(level=logging.INFO, format='%(asctime)s %(levelname)s %(name)s: %(message)s')
-logger = logging.getLogger('harisiva77-gym')
+logger = logging.getLogger('harisiva-gym')
 
 settings = get_settings()
 
 app = FastAPI(
     title=settings.app_name,
     version='1.0.0',
-    description='HARISIVA77 GYM public website API and admin API.',
+    description='HARISIVA GYM public website API and admin API.',
 )
 
 app.add_middleware(

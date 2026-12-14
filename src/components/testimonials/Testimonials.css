@@ -145,7 +145,31 @@
 @media (max-width: 860px) {
   .testimonials__grid {
     grid-template-columns: 1fr;
-    max-width: 480px;
+    max-width: 560px;
     margin: 0 auto;
+  }
+}
+
+@media (max-width: 560px) {
+  .testimonials__headline {
+    font-size: clamp(2rem, 9.5vw, 3rem);
+  }
+
+  .testimonials__intro {
+    line-height: 1.65;
+  }
+
+  .testimonials__card {
+    padding: 1.5rem;
+  }
+
+  .testimonials__quote {
+    font-size: 0.98rem;
+    line-height: 1.65;
+  }
+
+  .testimonials__mark {
+    right: 1rem;
+    font-size: 4rem;
   }
 }

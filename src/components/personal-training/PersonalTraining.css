@@ -220,16 +220,29 @@
 @media (max-width: 900px) {
   .pt__grid {
     grid-template-columns: 1fr;
-    gap: 3rem;
+    gap: 2.25rem;
   }
 
   .pt__media-mask {
-    aspect-ratio: 16 / 10;
+    aspect-ratio: 4 / 3.6;
   }
 }
 
-@media (max-width: 480px) {
+@media (max-width: 560px) {
+  .pt__headline {
+    font-size: clamp(2rem, 9.5vw, 3rem);
+  }
+
+  .pt__body {
+    max-width: 100%;
+    line-height: 1.68;
+  }
+
   .pt__step {
     gap: 1rem;
+  }
+
+  .pt__coach-grid {
+    grid-template-columns: 1fr;
   }
 }

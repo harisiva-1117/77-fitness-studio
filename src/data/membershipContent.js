@@ -54,5 +54,5 @@ export const MEMBERSHIP_CONTENT = {
     },
   ],
   disclaimer:
-    'Pricing shown is provisional in INR for demonstration — confirm actual HARISIVA77 GYM rates before publishing.',
+    'Pricing shown is provisional in INR for demonstration — confirm actual HARISIVA GYM rates before publishing.',
 };

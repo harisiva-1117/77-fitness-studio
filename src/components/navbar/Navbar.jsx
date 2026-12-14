@@ -131,7 +131,7 @@ export default function Navbar() {
         className="mobile-menu"
         ref={overlayRef}
         aria-hidden={!isMenuOpen}
-        inert={!isMenuOpen || undefined}
+        inert={!isMenuOpen ? '' : undefined}
       >
         <nav className="mobile-menu__links" aria-label="Mobile">
           {NAV_LINKS.map((link) => (

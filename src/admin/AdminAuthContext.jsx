@@ -54,8 +54,8 @@ export function AdminAuthProvider({ children }) {
       setStatus('signed-out');
       setError('Your session has expired. Please sign in again.');
     };
-    window.addEventListener('harisiva77:admin-unauthorized', onUnauthorized);
-    return () => window.removeEventListener('harisiva77:admin-unauthorized', onUnauthorized);
+    window.addEventListener('harisiva:admin-unauthorized', onUnauthorized);
+    return () => window.removeEventListener('harisiva:admin-unauthorized', onUnauthorized);
   }, []);
 
   const login = useCallback(

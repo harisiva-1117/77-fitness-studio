@@ -179,12 +179,30 @@
   .programs__header {
     flex-direction: column;
     align-items: flex-start;
-    gap: 1.5rem;
+    gap: 1.25rem;
+    margin-bottom: 2rem;
+  }
+
+  .programs__intro {
+    max-width: 100%;
+    line-height: 1.65;
+  }
+
+  .programs__nav {
+    align-self: flex-start;
   }
 }
 
 @media (max-width: 480px) {
+  .programs__headline {
+    font-size: clamp(2rem, 9.5vw, 2.8rem);
+  }
+
   .programs__card {
-    aspect-ratio: 3 / 4.4;
+    aspect-ratio: 4 / 5.1;
+  }
+
+  .programs__card-copy {
+    max-width: 100%;
   }
 }

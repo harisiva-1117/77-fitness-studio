@@ -1,5 +1,5 @@
 ﻿/**
- * INR currency formatting for HARISIVA77 GYM.
+ * INR currency formatting for HARISIVA GYM.
  * Prices are stored as numeric INR amounts (not formatted strings).
  */
 export function formatINR(amount) {

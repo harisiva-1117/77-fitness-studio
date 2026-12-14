@@ -1,4 +1,4 @@
-﻿# HARISIVA77 GYM — Full-Stack Fitness Website
+﻿# HARISIVA GYM — Full-Stack Fitness Website
 
 Premium React + Vite frontend (14 features, GSAP/Lenis/custom CSS preserved) with a Python FastAPI backend and Supabase PostgreSQL, plus a private admin dashboard at `/admin`.
 
@@ -72,7 +72,7 @@ uvicorn app.main:app --reload --port 8000
 
 ## Brand / pricing
 
-- Brand config: `src/data/siteConfig.js` (HARISIVA77 GYM, tagline, contact details marked as placeholders).
+- Brand config: `src/data/siteConfig.js` (HARISIVA GYM, tagline, contact details marked as placeholders).
 - INR only, formatted via `src/utils/currency.js` (`Intl.NumberFormat('en-IN', { currency: 'INR' })`, no decimals).
 - Prices are stored in the DB as numeric `price_inr` values — never formatted strings. The server resolves the price when an enquiry is created.
 - Seeded pricing is **provisional**: Foundation ₹1,499 / Performance ₹2,499 / Elite ₹3,999 per month. Confirm real rates in the admin dashboard before launch.

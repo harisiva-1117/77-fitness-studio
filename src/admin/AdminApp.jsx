@@ -81,7 +81,7 @@ export default function AdminApp() {
     const robots = document.querySelector('meta[name="robots"]');
     const previousRobots = robots?.getAttribute('content');
 
-    document.title = 'Admin · HARISIVA77 GYM';
+    document.title = 'Admin · HARISIVA GYM';
     if (robots) robots.setAttribute('content', 'noindex, nofollow');
 
     return () => {

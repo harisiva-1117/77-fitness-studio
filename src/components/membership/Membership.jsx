@@ -60,7 +60,7 @@ export default function Membership() {
 
   const handleCtaClick = (e, tier) => {
     e.preventDefault();
-    window.dispatchEvent(new CustomEvent('harisiva77:select-plan', { detail: { planId: tier.id, planName: tier.name } }));
+    window.dispatchEvent(new CustomEvent('harisiva:select-plan', { detail: { planId: tier.id, planName: tier.name } }));
     scrollToTarget('#contact');
   };
 

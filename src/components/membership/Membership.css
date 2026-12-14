@@ -170,12 +170,35 @@
 @media (max-width: 960px) {
   .membership__grid {
     grid-template-columns: 1fr;
-    max-width: 420px;
+    max-width: 480px;
     margin: 0 auto;
   }
 
   .membership__card--featured {
     transform: none;
     order: -1;
+  }
+}
+
+@media (max-width: 560px) {
+  .membership__headline {
+    font-size: clamp(2rem, 9.5vw, 3rem);
+  }
+
+  .membership__intro {
+    line-height: 1.65;
+  }
+
+  .membership__card {
+    padding: 1.5rem;
+  }
+
+  .membership__card-cta {
+    min-height: 48px;
+  }
+
+  .membership__disclaimer {
+    padding: 0 0.25rem;
+    line-height: 1.6;
   }
 }

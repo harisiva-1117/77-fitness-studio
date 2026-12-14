@@ -19,7 +19,7 @@ export const IMAGES = {
   },
   "trainer-portrait-flex": {
     src: "/images/trainer-portrait-flex.webp",
-    alt: 'Personal trainer posing in front of the HARISIVA77 GYM mural',
+    alt: 'Personal trainer posing in front of the HARISIVA GYM mural',
     section: "personal-training",
     tags: ["personal-training", "about"],
     placeholder:
@@ -35,7 +35,7 @@ export const IMAGES = {
   },
   "reception-lobby": {
     src: "/images/reception-lobby.webp",
-    alt: 'Gym reception desk with backlit HARISIVA77 GYM signage',
+    alt: 'Gym reception desk with backlit HARISIVA GYM signage',
     section: "about",
     tags: ["about", "contact"],
     placeholder:
@@ -59,7 +59,7 @@ export const IMAGES = {
   },
   "exterior-night-facade": {
     src: "/images/exterior-night-facade.webp",
-    alt: 'HARISIVA77 GYM building exterior illuminated at dusk',
+    alt: 'HARISIVA GYM building exterior illuminated at dusk',
     section: "about",
     tags: ["about", "contact"],
     placeholder:

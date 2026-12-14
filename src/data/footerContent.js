@@ -27,4 +27,4 @@ export const FOOTER_LEGAL = [
 ];
 
 export const FOOTER_DISCLAIMER =
-  'Social, legal, and contact details are placeholders until real HARISIVA77 GYM business accounts and policies are published.';
+  'Social, legal, and contact details are placeholders until real HARISIVA GYM business accounts and policies are published.';

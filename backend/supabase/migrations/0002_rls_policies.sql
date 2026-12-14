@@ -1,4 +1,4 @@
-﻿-- RLS policies for HARISIVA77 GYM
+﻿-- RLS policies for HARISIVA GYM
 -- Backend uses SUPABASE_SERVICE_ROLE_KEY (bypasses RLS). These policies protect
 -- direct anon/authenticated access.
 

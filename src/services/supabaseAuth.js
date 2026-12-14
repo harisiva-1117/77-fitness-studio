@@ -10,7 +10,7 @@ import { ApiError } from './api';
 
 const SUPABASE_URL = (import.meta.env.VITE_SUPABASE_URL || '').replace(/\/$/, '');
 const SUPABASE_ANON_KEY = import.meta.env.VITE_SUPABASE_ANON_KEY || '';
-const STORAGE_KEY = 'harisiva77.admin.session';
+const STORAGE_KEY = 'harisiva.admin.session';
 const EXPIRY_MARGIN_MS = 30_000;
 
 export function isAuthConfigured() {

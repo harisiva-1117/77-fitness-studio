@@ -28,5 +28,5 @@ export const CONTACT_CONTENT = {
     errorBody: 'Something went wrong while sending your message. Please try again.',
   },
   disclaimer:
-    'Contact details shown are placeholders until real HARISIVA77 GYM business details are confirmed. Form submissions are saved only when the backend and Supabase are configured.',
+    'Contact details shown are placeholders until real HARISIVA GYM business details are confirmed. Form submissions are saved only when the backend and Supabase are configured.',
 };

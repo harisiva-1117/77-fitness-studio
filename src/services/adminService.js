@@ -23,7 +23,7 @@ async function adminRequest(path, options = {}) {
     });
   } catch (error) {
     if (error instanceof ApiError && error.status === 401) {
-      window.dispatchEvent(new CustomEvent('harisiva77:admin-unauthorized'));
+      window.dispatchEvent(new CustomEvent('harisiva:admin-unauthorized'));
       throw new ApiError('Your session has expired. Please sign in again.', { status: 401, data: error.data });
     }
     throw error;

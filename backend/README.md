@@ -1,4 +1,4 @@
-﻿# HARISIVA77 GYM Backend (FastAPI + Supabase)
+﻿# HARISIVA GYM Backend (FastAPI + Supabase)
 
 ## Stack
 - Python 3.12+ (code is compatible with 3.11; local verification was run on Python 3.11.9)
@@ -79,7 +79,7 @@ Admin (Bearer JWT + admin role):
 Content endpoints require the service-role key (server side only) because RLS blocks public writes. Public reads are limited to active/published rows.
 
 ## CORS
-`FRONTEND_ORIGIN` is the only allowed origin. Set it to the deployed frontend origin (e.g. `https://harisiva77gym.vercel.app`) in production. Multiple origins can be supplied as a comma-separated list if needed.
+`FRONTEND_ORIGIN` is the only allowed origin. Set it to the deployed frontend origin (e.g. `https://harisivagym.vercel.app`) in production. Multiple origins can be supplied as a comma-separated list if needed.
 
 ## Auth / admin role
 - Admin endpoints require `Authorization: Bearer <supabase-access-token>`.

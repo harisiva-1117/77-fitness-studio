@@ -123,9 +123,25 @@
 
 /* ---------- Responsive ---------- */
 
+@media (max-width: 560px) {
+  .faq__headline {
+    font-size: clamp(2rem, 9.5vw, 3rem);
+  }
+
+  .faq__intro {
+    line-height: 1.65;
+  }
+}
+
 @media (max-width: 480px) {
   .faq__question {
     font-size: 0.95rem;
-    padding: 1.25rem 0.1rem;
+    padding: 1.15rem 0.1rem;
+    line-height: 1.5;
+  }
+
+  .faq__answer {
+    max-width: 100%;
+    line-height: 1.65;
   }
 }

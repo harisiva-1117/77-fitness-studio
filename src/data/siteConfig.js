@@ -5,18 +5,18 @@
  */
 
 export const BRAND = {
-  name: 'HARISIVA77 GYM',
-  shortName: 'HARISIVA77',
-  primaryWordmark: 'HARISIVA77',
+  name: 'HARISIVA GYM',
+  shortName: 'HARISIVA',
+  primaryWordmark: 'HARISIVA',
   secondaryWordmark: 'GYM',
   // Kept for compatibility with existing components that render a split wordmark.
-  numeral: 'HARISIVA77',
+  numeral: 'HARISIVA',
   wordmark: 'GYM',
   tagline: 'Train Hard. Stay Strong. Be Unstoppable.',
   loaderLine: 'PREMIUM PERFORMANCE TRAINING',
   description:
-    'HARISIVA77 GYM is a premium strength and performance gym built for disciplined training, expert coaching, and real results.',
-  email: 'hello@harisiva77gym.com',
+    'HARISIVA GYM is a premium strength and performance gym built for disciplined training, expert coaching, and real results.',
+  email: 'hello@harisivagym.com',
   // Placeholder business contact details until real details are supplied.
   phone: '+91 90000 00000',
   phoneTel: '+919000000000',
@@ -30,14 +30,14 @@ export const SITE = {
   currency: 'INR',
   currencySymbol: '₹',
   // Update to the real production domain before deployment.
-  siteUrl: 'https://harisiva77gym.com',
+  siteUrl: 'https://harisivagym.com',
   ogImage: '/images/weightroom-skyline-night.webp',
 };
 
 export const SEO = {
-  title: 'HARISIVA77 GYM | Premium Strength & Performance Gym',
+  title: 'HARISIVA GYM | Premium Strength & Performance Gym',
   description:
-    'HARISIVA77 GYM — premium strength and performance training. Train hard, stay strong, and be unstoppable with expert coaching and elite facilities.',
+    'HARISIVA GYM — premium strength and performance training. Train hard, stay strong, and be unstoppable with expert coaching and elite facilities.',
   themeColor: '#050505',
 };
 

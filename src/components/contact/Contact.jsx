@@ -54,8 +54,8 @@ export default function Contact() {
       const planId = event.detail?.planId || '';
       setFormData((prev) => ({ ...prev, plan: planId }));
     };
-    window.addEventListener('harisiva77:select-plan', onSelectPlan);
-    return () => window.removeEventListener('harisiva77:select-plan', onSelectPlan);
+    window.addEventListener('harisiva:select-plan', onSelectPlan);
+    return () => window.removeEventListener('harisiva:select-plan', onSelectPlan);
   }, []);
 
   useEffect(() => {

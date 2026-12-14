@@ -1,4 +1,4 @@
-﻿-- Seed provisional membership plans for HARISIVA77 GYM.
+﻿-- Seed provisional membership plans for HARISIVA GYM.
 -- IMPORTANT: Prices are provisional/demo values in INR. Confirm actual business rates before launch.
 -- No fabricated customer records or testimonials are inserted.
 
@@ -46,7 +46,7 @@ on conflict (name) do update set
 
 insert into public.gym_settings (setting_key, setting_value)
 values
-  ('pricing_notice', '{"message":"Membership prices are provisional INR demo values. Confirm actual HARISIVA77 GYM rates before launch.","currency":"INR","provisional":true}'::jsonb)
+  ('pricing_notice', '{"message":"Membership prices are provisional INR demo values. Confirm actual HARISIVA GYM rates before launch.","currency":"INR","provisional":true}'::jsonb)
 on conflict (setting_key) do update set
   setting_value = excluded.setting_value,
   updated_at = now();

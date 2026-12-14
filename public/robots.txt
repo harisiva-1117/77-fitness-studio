@@ -5,4 +5,4 @@ Allow: /
 Disallow: /admin
 Disallow: /admin/
 
-Sitemap: https://harisiva77gym.com/sitemap.xml
+Sitemap: https://harisivagym.com/sitemap.xml
