@@ -57,6 +57,13 @@
   flex-shrink: 0;
 }
 
+.programs__status {
+  margin-top: 1rem;
+  font-size: 0.75rem;
+  color: var(--color-text-secondary);
+  opacity: 0.75;
+}
+
 .programs__nav-btn {
   display: flex;
   align-items: center;

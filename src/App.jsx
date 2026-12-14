@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Route, Routes } from 'react-router-dom';
 import PremiumLoader from './components/loader/PremiumLoader';
 import Navbar from './components/navbar/Navbar';
 import Hero from './components/hero/Hero';
@@ -13,9 +14,10 @@ import Testimonials from './components/testimonials/Testimonials';
 import FAQ from './components/faq/FAQ';
 import Contact from './components/contact/Contact';
 import Footer from './components/footer/Footer';
+import AdminApp from './admin/AdminApp';
 import { useLenis } from './hooks/useLenis';
 
-export default function App() {
+function PublicSite() {
   const [isLoading, setIsLoading] = useState(true);
   // Flips true when the loader's panels start splitting (not when they
   // finish) — see PremiumLoader's onExitStart — so Hero's entrance reads
@@ -57,5 +59,14 @@ export default function App() {
       </main>
       <Footer />
     </>
+  );
+}
+
+export default function App() {
+  return (
+    <Routes>
+      <Route path="/admin/*" element={<AdminApp />} />
+      <Route path="/*" element={<PublicSite />} />
+    </Routes>
   );
 }

@@ -58,10 +58,21 @@ export default function Footer() {
             </div>
           </div>
 
+          <div className="footer__contact" ref={(el) => (groupRefs.current[1] = el)}>
+            <h3>Contact</h3>
+            <p className="footer__text">{BRAND.address}</p>
+            <p className="footer__text">{BRAND.hours}</p>
+            <p className="footer__text footer__text--contact">
+              <a href={`tel:${BRAND.phoneTel}`}>{BRAND.phone}</a>
+              <br />
+              <a href={`mailto:${BRAND.email}`}>{BRAND.email}</a>
+            </p>
+          </div>
+
           <nav
             className="footer__sitemap"
             aria-label="Footer navigation"
-            ref={(el) => (groupRefs.current[1] = el)}
+            ref={(el) => (groupRefs.current[2] = el)}
           >
             <h3>Sitemap</h3>
             <ul>
@@ -76,7 +87,7 @@ export default function Footer() {
           </nav>
         </div>
 
-        <div className="footer__bottom" ref={(el) => (groupRefs.current[2] = el)}>
+        <div className="footer__bottom" ref={(el) => (groupRefs.current[3] = el)}>
           <p className="footer__copyright">
             © {year} {BRAND.name}. All rights reserved.
           </p>

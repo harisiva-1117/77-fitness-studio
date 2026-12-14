@@ -4,7 +4,7 @@
  * section it was shot/selected for, and a base64 LQIP thumbnail used
  * for blur-up image reveals (see hooks/useAssetPreloader.js).
  *
- * Source images were supplied by the studio and re-encoded to WebP
+ * Source images were supplied by the client and re-encoded to WebP
  * (quality 82) — original PNGs averaged ~2.1MB, these average ~135KB.
  */
 
@@ -19,7 +19,7 @@ export const IMAGES = {
   },
   "trainer-portrait-flex": {
     src: "/images/trainer-portrait-flex.webp",
-    alt: "Personal trainer posing in front of the 77 Fitness Studio mural",
+    alt: 'Personal trainer posing in front of the HARISIVA77 GYM mural',
     section: "personal-training",
     tags: ["personal-training", "about"],
     placeholder:
@@ -35,7 +35,7 @@ export const IMAGES = {
   },
   "reception-lobby": {
     src: "/images/reception-lobby.webp",
-    alt: "Studio reception desk with backlit 77 Fitness Studio signage",
+    alt: 'Gym reception desk with backlit HARISIVA77 GYM signage',
     section: "about",
     tags: ["about", "contact"],
     placeholder:
@@ -59,7 +59,7 @@ export const IMAGES = {
   },
   "exterior-night-facade": {
     src: "/images/exterior-night-facade.webp",
-    alt: "77 Fitness Studio building exterior illuminated at dusk",
+    alt: 'HARISIVA77 GYM building exterior illuminated at dusk',
     section: "about",
     tags: ["about", "contact"],
     placeholder:
@@ -75,7 +75,7 @@ export const IMAGES = {
   },
   "gym-floor-training-session": {
     src: "/images/gym-floor-training-session.webp",
-    alt: "Group of members training together on the studio floor",
+    alt: 'Group of members training together on the gym floor',
     section: "gallery",
     tags: ["gallery", "testimonials"],
     placeholder:

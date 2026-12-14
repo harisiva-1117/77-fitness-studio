@@ -1,8 +1,11 @@
-import { useEffect, useRef, useState } from 'react';
+﻿import { useEffect, useRef, useState } from 'react';
 import { HiOutlineMapPin, HiOutlineClock, HiOutlinePhone, HiOutlineEnvelope } from 'react-icons/hi2';
 import { CONTACT_CONTENT } from '../../data/contactContent';
+import { MEMBERSHIP_CONTENT } from '../../data/membershipContent';
 import { initContactReveal } from '../../animations/contactAnimations';
 import MagneticButton from '../ui/MagneticButton';
+import { submitContactMessage } from '../../services/contactService';
+import { submitMembershipEnquiry, getMemberships } from '../../services/membershipService';
 import './Contact.css';
 
 const INFO_ICONS = {
@@ -12,7 +15,7 @@ const INFO_ICONS = {
   email: HiOutlineEnvelope,
 };
 
-const INITIAL_FORM = { name: '', email: '', phone: '', message: '' };
+const INITIAL_FORM = { name: '', email: '', phone: '', plan: '', message: '' };
 
 export default function Contact() {
   const sectionRef = useRef(null);
@@ -24,7 +27,36 @@ export default function Contact() {
   const formFieldRefs = useRef([]);
 
   const [formData, setFormData] = useState(INITIAL_FORM);
-  const [status, setStatus] = useState('idle'); // 'idle' | 'submitted'
+  const [planOptions, setPlanOptions] = useState(() =>
+    MEMBERSHIP_CONTENT.tiers.map((tier) => ({ id: tier.id, name: tier.name }))
+  );
+  const [status, setStatus] = useState('idle'); // 'idle' | 'submitting' | 'submitted' | 'error'
+  const [errorMessage, setErrorMessage] = useState('');
+
+  useEffect(() => {
+    let mounted = true;
+    getMemberships()
+      .then((plans) => {
+        if (mounted && Array.isArray(plans) && plans.length > 0) {
+          setPlanOptions(plans.map((plan) => ({ id: plan.id, name: plan.name })));
+        }
+      })
+      .catch(() => {
+        // Keep the configured fallback plan list if the API is unavailable.
+      });
+    return () => {
+      mounted = false;
+    };
+  }, []);
+
+  useEffect(() => {
+    const onSelectPlan = (event) => {
+      const planId = event.detail?.planId || '';
+      setFormData((prev) => ({ ...prev, plan: planId }));
+    };
+    window.addEventListener('harisiva77:select-plan', onSelectPlan);
+    return () => window.removeEventListener('harisiva77:select-plan', onSelectPlan);
+  }, []);
 
   useEffect(() => {
     initContactReveal({
@@ -41,13 +73,41 @@ export default function Contact() {
   const handleChange = (e) => {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
+    if (status === 'error') {
+      setStatus('idle');
+      setErrorMessage('');
+    }
   };
 
-  // No backend is wired up yet — see the disclaimer in contactContent.js.
-  // This only manages client-side UI state (validation + a success view).
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    setStatus('submitted');
+    setStatus('submitting');
+    setErrorMessage('');
+
+    try {
+      if (formData.plan) {
+        await submitMembershipEnquiry({
+          full_name: formData.name.trim(),
+          email: formData.email.trim(),
+          phone: formData.phone.trim() || null,
+          membership_plan_id: formData.plan,
+          message: formData.message.trim(),
+        });
+      } else {
+        await submitContactMessage({
+          full_name: formData.name.trim(),
+          email: formData.email.trim(),
+          phone: formData.phone.trim() || null,
+          subject: 'Website contact form',
+          message: formData.message.trim(),
+        });
+      }
+      setStatus('submitted');
+      setFormData(INITIAL_FORM);
+    } catch (error) {
+      setStatus('error');
+      setErrorMessage(error?.message || CONTACT_CONTENT.form.errorBody);
+    }
   };
 
   const { fields } = CONTACT_CONTENT.form;
@@ -59,27 +119,30 @@ export default function Contact() {
         <div className="contact__media">
           <div className="contact__media-mask" ref={mediaMaskRef}>
             <img
-              ref={mediaImageRef}
               src={CONTACT_CONTENT.image.src}
               alt={CONTACT_CONTENT.image.alt}
               className="contact__media-image"
+              ref={mediaImageRef}
               loading="lazy"
               decoding="async"
             />
-            <div className="contact__media-scrim" />
           </div>
 
-          <ul className="contact__info">
+          <div className="contact__info">
             {CONTACT_CONTENT.info.map((item, i) => {
               const Icon = INFO_ICONS[item.icon];
               return (
-                <li key={item.id} ref={(el) => (infoItemRefs.current[i] = el)}>
+                <div
+                  className="contact__info-item"
+                  key={item.id}
+                  ref={(el) => (infoItemRefs.current[i] = el)}
+                >
                   <Icon aria-hidden="true" />
                   <span>{item.label}</span>
-                </li>
+                </div>
               );
             })}
-          </ul>
+          </div>
         </div>
 
         <div className="contact__content">
@@ -105,10 +168,17 @@ export default function Contact() {
               <p>{CONTACT_CONTENT.form.successBody}</p>
             </div>
           ) : (
-            <form className="contact__form" onSubmit={handleSubmit} noValidate>
+            <form className="contact__form" onSubmit={handleSubmit}>
+              {status === 'error' && (
+                <div className="contact__error" role="alert">
+                  <h3>{CONTACT_CONTENT.form.errorTitle}</h3>
+                  <p>{errorMessage || CONTACT_CONTENT.form.errorBody}</p>
+                </div>
+              )}
               {fieldKeys.map((key, i) => {
                 const field = fields[key];
                 const isTextarea = field.type === 'textarea';
+                const isSelect = field.type === 'select';
                 const isRequired = field.required !== false;
 
                 return (
@@ -127,6 +197,23 @@ export default function Contact() {
                         value={formData[key]}
                         onChange={handleChange}
                       />
+                    ) : isSelect ? (
+                      <select
+                        id={`contact-${key}`}
+                        name={key}
+                        value={formData[key]}
+                        onChange={handleChange}
+                      >
+                        <option value="">General enquiry</option>
+                        {formData.plan && !planOptions.some((plan) => plan.id === formData.plan) ? (
+                          <option value={formData.plan}>Selected membership plan</option>
+                        ) : null}
+                        {planOptions.map((plan) => (
+                          <option key={plan.id} value={plan.id}>
+                            {plan.name}
+                          </option>
+                        ))}
+                      </select>
                     ) : (
                       <input
                         id={`contact-${key}`}
@@ -143,8 +230,8 @@ export default function Contact() {
               })}
 
               <div ref={(el) => (formFieldRefs.current[fieldKeys.length] = el)}>
-                <MagneticButton type="submit" strength={0.2} className="contact__submit">
-                  {CONTACT_CONTENT.form.submitLabel}
+                <MagneticButton type="submit" strength={0.2} className="contact__submit" disabled={status === 'submitting'}>
+                  {status === 'submitting' ? CONTACT_CONTENT.form.submittingLabel : CONTACT_CONTENT.form.submitLabel}
                 </MagneticButton>
               </div>
             </form>

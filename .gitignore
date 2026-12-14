@@ -1,7 +1,14 @@
-node_modules
-dist
-dist-ssr
-*.local
-.DS_Store
+﻿# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
 .env
-.env.local
+.env.*
+!.env.example
+
+# Node
+node_modules/
+dist/
+*.local

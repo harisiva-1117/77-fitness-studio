@@ -1,16 +1,35 @@
-import { useEffect, useRef } from 'react';
+﻿import { useEffect, useRef, useState } from 'react';
 import { HiOutlineCheck } from 'react-icons/hi2';
 import { MEMBERSHIP_CONTENT } from '../../data/membershipContent';
 import { scrollToTarget } from '../../hooks/useLenis';
 import { initMembershipReveal } from '../../animations/membershipAnimations';
 import MagneticButton from '../ui/MagneticButton';
+import { formatINR } from '../../utils/currency';
+import { getMemberships } from '../../services/membershipService';
 import './Membership.css';
+
+function normalizePlan(plan, index) {
+  return {
+    id: plan.id || plan.name?.toLowerCase() || `plan-${index}`,
+    name: plan.name,
+    priceInr: Number(plan.price_inr ?? plan.priceInr ?? 0),
+    billingPeriod: plan.billing_period || plan.billingPeriod || 'month',
+    desc: plan.description || plan.desc || '',
+    features: Array.isArray(plan.features) ? plan.features : [],
+    cta: plan.cta || 'Enquire now',
+    featured: Boolean(plan.is_featured ?? plan.featured),
+    tag: plan.is_featured || plan.featured ? (plan.tag || 'Recommended') : plan.tag,
+  };
+}
 
 export default function Membership() {
   const sectionRef = useRef(null);
   const lineRefs = useRef([]);
   const introRef = useRef(null);
   const cardRefs = useRef([]);
+  const [tiers, setTiers] = useState(MEMBERSHIP_CONTENT.tiers);
+  const [loadError, setLoadError] = useState('');
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     initMembershipReveal({
@@ -21,8 +40,27 @@ export default function Membership() {
     });
   }, []);
 
-  const handleCtaClick = (e) => {
+  useEffect(() => {
+    let mounted = true;
+    getMemberships()
+      .then((data) => {
+        if (!mounted) return;
+        setLoading(false);
+        if (!Array.isArray(data) || data.length === 0) return;
+        setTiers(data.map(normalizePlan));
+      })
+      .catch((err) => {
+        if (!mounted) return;
+        // Fallback to local content; keep site usable if API is unavailable.
+        setLoading(false);
+        setLoadError(err?.message || 'unavailable');
+      });
+    return () => { mounted = false; };
+  }, []);
+
+  const handleCtaClick = (e, tier) => {
     e.preventDefault();
+    window.dispatchEvent(new CustomEvent('harisiva77:select-plan', { detail: { planId: tier.id, planName: tier.name } }));
     scrollToTarget('#contact');
   };
 
@@ -49,7 +87,7 @@ export default function Membership() {
         </div>
 
         <div className="membership__grid">
-          {MEMBERSHIP_CONTENT.tiers.map((tier, i) => (
+          {tiers.map((tier, i) => (
             <div
               className={
                 tier.featured
@@ -64,9 +102,8 @@ export default function Membership() {
               <h3 className="membership__card-name">{tier.name}</h3>
 
               <p className="membership__card-price">
-                <span className="membership__card-currency">$</span>
-                <span className="numeral membership__card-amount">{tier.price}</span>
-                <span className="membership__card-period">/mo</span>
+                <span className="numeral membership__card-amount">{formatINR(tier.priceInr)}</span>
+                <span className="membership__card-period">/{tier.billingPeriod === 'year' ? 'yr' : 'mo'}</span>
               </p>
 
               <p className="membership__card-desc">{tier.desc}</p>
@@ -87,7 +124,7 @@ export default function Membership() {
                 className={
                   tier.featured ? 'membership__card-cta' : 'membership__card-cta magnetic-btn--ghost'
                 }
-                onClick={handleCtaClick}
+                onClick={(e) => handleCtaClick(e, tier)}
               >
                 {tier.cta}
               </MagneticButton>
@@ -96,6 +133,16 @@ export default function Membership() {
         </div>
 
         <p className="membership__disclaimer">{MEMBERSHIP_CONTENT.disclaimer}</p>
+        {loading ? (
+          <p className="membership__disclaimer" role="status">
+            Loading live pricing…
+          </p>
+        ) : null}
+        {!loading && loadError ? (
+          <p className="membership__disclaimer" role="status">
+            Live pricing unavailable; showing configured plans.
+          </p>
+        ) : null}
       </div>
     </section>
   );

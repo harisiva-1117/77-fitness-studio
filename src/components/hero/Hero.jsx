@@ -77,7 +77,7 @@ export default function Hero({ isReady }) {
           src={HERO_CONTENT.background.src}
           alt={HERO_CONTENT.background.alt}
           className="hero__bg-image"
-          fetchpriority="high"
+          fetchPriority="high"
           decoding="async"
         />
         <div className="hero__scrim" />

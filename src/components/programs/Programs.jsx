@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+﻿import { useEffect, useRef, useState } from 'react';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Navigation, A11y } from 'swiper/modules';
 import 'swiper/css';
@@ -6,7 +6,20 @@ import 'swiper/css/navigation';
 import { HiArrowLongLeft, HiArrowLongRight } from 'react-icons/hi2';
 import { PROGRAMS_CONTENT } from '../../data/programsContent';
 import { initProgramsReveal } from '../../animations/programsAnimations';
+import { getPrograms } from '../../services/programService';
 import './Programs.css';
+
+function normalizeProgram(item, index) {
+  const fallback = PROGRAMS_CONTENT.items[index % PROGRAMS_CONTENT.items.length];
+  return {
+    id: item.id || `program-${index}`,
+    title: item.name || item.title || fallback.title,
+    meta: item.duration || item.meta || fallback.meta,
+    copy: item.description || item.copy || fallback.copy,
+    image: item.image_url ? { src: item.image_url, alt: item.name || 'Gym program' } : (item.image || fallback.image),
+    treatment: item.treatment || fallback.treatment,
+  };
+}
 
 export default function Programs() {
   const sectionRef = useRef(null);
@@ -15,6 +28,8 @@ export default function Programs() {
   const navControlsRef = useRef(null);
   const cardRefs = useRef([]);
   const swiperRef = useRef(null);
+  const [items, setItems] = useState(PROGRAMS_CONTENT.items);
+  const [loadState, setLoadState] = useState('loading');
 
   useEffect(() => {
     initProgramsReveal({
@@ -24,6 +39,24 @@ export default function Programs() {
       navControls: navControlsRef.current,
       cards: cardRefs.current,
     });
+  }, []);
+
+  useEffect(() => {
+    let mounted = true;
+    getPrograms()
+      .then((data) => {
+        if (!mounted) return;
+        if (Array.isArray(data) && data.length > 0) {
+          setItems(data.map(normalizeProgram));
+          setLoadState('ready');
+        } else {
+          setLoadState('empty');
+        }
+      })
+      .catch(() => {
+        if (mounted) setLoadState('error');
+      });
+    return () => { mounted = false; };
   }, []);
 
   return (
@@ -82,7 +115,7 @@ export default function Programs() {
           a11y={{ enabled: true }}
           className="programs__swiper"
         >
-          {PROGRAMS_CONTENT.items.map((item, i) => (
+          {items.map((item, i) => (
             <SwiperSlide key={item.id}>
               <article className="programs__card" ref={(el) => (cardRefs.current[i] = el)}>
                 <div className="programs__card-media">
@@ -108,6 +141,16 @@ export default function Programs() {
             </SwiperSlide>
           ))}
         </Swiper>
+
+        {loadState !== 'ready' ? (
+          <p className="programs__status" role="status">
+            {loadState === 'loading'
+              ? 'Loading live program details…'
+              : loadState === 'empty'
+                ? 'New programs will appear here once published.'
+                : 'Live program data is unavailable; showing configured programs.'}
+          </p>
+        ) : null}
       </div>
     </section>
   );

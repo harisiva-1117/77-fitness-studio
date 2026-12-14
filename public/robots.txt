@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+
+# The admin dashboard is private and must never be indexed.
+Disallow: /admin
+Disallow: /admin/
+
+Sitemap: https://harisiva77gym.com/sitemap.xml

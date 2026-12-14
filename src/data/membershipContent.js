@@ -3,11 +3,14 @@ export const MEMBERSHIP_CONTENT = {
   headlineLines: ['Choose your', 'level of access.'],
   intro:
     "No contracts that trap you, no hidden fees — just a plan that matches how seriously you train.",
+  // Provisional INR pricing for demo/commercial customization. Replace with real
+  // business rates before launch. Values are stored as numeric INR amounts.
   tiers: [
     {
       id: 'foundation',
       name: 'Foundation',
-      price: 99,
+      priceInr: 1499,
+      billingPeriod: 'month',
       desc: 'Full floor access for people who just want to train.',
       features: [
         'Full equipment access',
@@ -20,7 +23,8 @@ export const MEMBERSHIP_CONTENT = {
     {
       id: 'performance',
       name: 'Performance',
-      price: 159,
+      priceInr: 2499,
+      billingPeriod: 'month',
       desc: 'Everything in Foundation, plus classes and extended access.',
       features: [
         'Everything in Foundation',
@@ -36,7 +40,8 @@ export const MEMBERSHIP_CONTENT = {
     {
       id: 'elite',
       name: 'Elite',
-      price: 249,
+      priceInr: 3999,
+      billingPeriod: 'month',
       desc: 'Full access plus dedicated one-on-one coaching.',
       features: [
         'Everything in Performance',
@@ -48,5 +53,6 @@ export const MEMBERSHIP_CONTENT = {
       cta: 'Talk to an advisor',
     },
   ],
-  disclaimer: 'Pricing shown is illustrative — confirm current rates before publishing.',
+  disclaimer:
+    'Pricing shown is provisional in INR for demonstration — confirm actual HARISIVA77 GYM rates before publishing.',
 };

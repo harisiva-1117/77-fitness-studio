@@ -1,10 +1,21 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { PERSONAL_TRAINING_CONTENT } from '../../data/personalTrainingContent';
 import {
   initPersonalTrainingReveal,
   initPersonalTrainingParallax,
 } from '../../animations/personalTrainingAnimations';
+import { getTrainers } from '../../services/trainerService';
 import './PersonalTraining.css';
+
+function initialsFor(name) {
+  return String(name || '')
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((part) => part[0])
+    .join('')
+    .toUpperCase();
+}
 
 export default function PersonalTraining() {
   const sectionRef = useRef(null);
@@ -14,6 +25,24 @@ export default function PersonalTraining() {
   const mediaMaskRef = useRef(null);
   const mediaImageRef = useRef(null);
   const stepRefs = useRef([]);
+  const [coaches, setCoaches] = useState([]);
+  const [coachState, setCoachState] = useState('loading');
+
+  useEffect(() => {
+    let mounted = true;
+    getTrainers()
+      .then((trainers) => {
+        if (!mounted) return;
+        setCoaches(Array.isArray(trainers) ? trainers.filter((trainer) => trainer.is_active !== false) : []);
+        setCoachState('ready');
+      })
+      .catch(() => {
+        if (mounted) setCoachState('error');
+      });
+    return () => {
+      mounted = false;
+    };
+  }, []);
 
   useEffect(() => {
     initPersonalTrainingReveal({
@@ -80,6 +109,41 @@ export default function PersonalTraining() {
             ))}
           </ol>
         </div>
+      </div>
+
+      <div className="pt__coaches">
+        <div className="pt__coaches-head">
+          <h3 className="pt__coaches-title">The coaching team</h3>
+          {coachState === 'loading' ? (
+            <span className="pt__coaches-status" role="status">
+              Loading coach profiles…
+            </span>
+          ) : null}
+        </div>
+
+        {coachState === 'error' ? (
+          <p className="pt__coaches-note">Coach profiles are temporarily unavailable.</p>
+        ) : null}
+
+        {coachState === 'ready' && coaches.length === 0 ? (
+          <p className="pt__coaches-note">Coach profiles will appear here once published.</p>
+        ) : null}
+
+        {coaches.length > 0 ? (
+          <ul className="pt__coach-grid">
+            {coaches.map((coach) => (
+              <li className="pt__coach" key={coach.id}>
+                <span className="pt__coach-avatar" aria-hidden="true">
+                  {initialsFor(coach.name)}
+                </span>
+                <h4 className="pt__coach-name">{coach.name}</h4>
+                <p className="pt__coach-spec">{coach.specialization}</p>
+                {coach.experience ? <p className="pt__coach-exp">{coach.experience} experience</p> : null}
+                {coach.bio ? <p className="pt__coach-bio">{coach.bio}</p> : null}
+              </li>
+            ))}
+          </ul>
+        ) : null}
       </div>
     </section>
   );

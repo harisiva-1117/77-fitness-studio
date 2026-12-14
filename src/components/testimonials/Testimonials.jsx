@@ -1,16 +1,32 @@
-import { useEffect, useRef } from 'react';
+﻿import { useEffect, useRef, useState } from 'react';
 import { HiStar } from 'react-icons/hi2';
 import { TESTIMONIALS_CONTENT } from '../../data/testimonialsContent';
 import { initTestimonialsReveal } from '../../animations/testimonialsAnimations';
+import { getTestimonials } from '../../services/testimonialService';
 import './Testimonials.css';
 
 const RATING = 5;
+
+function normalizeTestimonial(item, index) {
+  const name = item.customer_name || item.name || `Member ${index + 1}`;
+  const initials = name.split(/\s+/).slice(0, 2).map((p) => p[0]).join('').toUpperCase();
+  return {
+    id: item.id || `testimonial-${index}`,
+    name,
+    role: item.role || 'Member',
+    initials: item.initials || initials,
+    quote: item.review || item.quote || '',
+    rating: Math.max(1, Math.min(5, Number(item.rating || RATING))),
+  };
+}
 
 export default function Testimonials() {
   const sectionRef = useRef(null);
   const lineRefs = useRef([]);
   const introRef = useRef(null);
   const cardRefs = useRef([]);
+  const [quotes, setQuotes] = useState(TESTIMONIALS_CONTENT.quotes);
+  const [statusNote, setStatusNote] = useState('Loading member reviews…');
 
   useEffect(() => {
     initTestimonialsReveal({
@@ -19,6 +35,26 @@ export default function Testimonials() {
       intro: introRef.current,
       cards: cardRefs.current,
     });
+  }, []);
+
+  useEffect(() => {
+    let mounted = true;
+    getTestimonials()
+      .then((data) => {
+        if (!mounted) return;
+        if (Array.isArray(data) && data.length > 0) {
+          setQuotes(data.map(normalizeTestimonial));
+          setStatusNote('');
+        } else if (Array.isArray(data) && data.length === 0) {
+          // Keep local fallback so the section is never empty; admin can publish real ones.
+          setStatusNote('Published testimonials will appear here once added.');
+        }
+      })
+      .catch(() => {
+        if (!mounted) return;
+        setStatusNote('Live member reviews are unavailable; showing illustrative placeholders.');
+      });
+    return () => { mounted = false; };
   }, []);
 
   return (
@@ -44,7 +80,7 @@ export default function Testimonials() {
         </div>
 
         <div className="testimonials__grid">
-          {TESTIMONIALS_CONTENT.quotes.map((item, i) => (
+          {quotes.map((item, i) => (
             <figure
               className="testimonials__card"
               key={item.id}
@@ -54,8 +90,8 @@ export default function Testimonials() {
                 &rdquo;
               </span>
 
-              <div className="testimonials__stars" aria-label={`${RATING} out of 5 stars`}>
-                {Array.from({ length: RATING }).map((_, starIndex) => (
+              <div className="testimonials__stars" aria-label={`${item.rating || RATING} out of 5 stars`}>
+                {Array.from({ length: item.rating || RATING }).map((_, starIndex) => (
                   <HiStar key={starIndex} aria-hidden="true" />
                 ))}
               </div>
@@ -75,7 +111,7 @@ export default function Testimonials() {
           ))}
         </div>
 
-        <p className="testimonials__disclaimer">{TESTIMONIALS_CONTENT.disclaimer}</p>
+        <p className="testimonials__disclaimer">{statusNote || TESTIMONIALS_CONTENT.disclaimer}</p>
       </div>
     </section>
   );

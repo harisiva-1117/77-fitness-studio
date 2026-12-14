@@ -9,14 +9,14 @@ export const HERO_CONTENT = {
   // Each entry renders as its own mask-reveal line — see Hero.jsx.
   headlineLines: ['Discipline', 'is the difference.'],
   subheadline:
-    'A private strength and performance studio for people who train like it matters — elite equipment, expert coaching, zero compromise.',
+    'A premium strength and performance gym for people who train like it matters — elite equipment, expert coaching, zero compromise.',
   primaryCta: { label: 'Reserve a tour', href: '#contact' },
   secondaryCta: { label: 'See membership', href: '#membership' },
   scrollHint: 'Scroll',
   stats: [
     { id: 'members', value: 500, suffix: '+', label: 'Active members' },
     { id: 'coaches', value: 12, suffix: '', label: 'Expert coaches' },
-    { id: 'access', value: 24, suffix: '/7', label: 'Studio access' },
+    { id: 'access', value: 24, suffix: '/7', label: 'Gym access' },
   ],
   background: IMAGES['weightroom-skyline-night'],
 };
